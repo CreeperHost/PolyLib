@@ -164,7 +164,7 @@ public abstract class ConstraintImpl<T extends ConstraintImpl<?>> implements Con
         }
 
         public double getPos() {
-            return clamp ? Mth.clamp(pos, 0, 1) : pos;
+            return clamp ? Math.clamp(pos, 0, 1) : pos;
         }
 
         public double getStart() {
@@ -206,7 +206,7 @@ public abstract class ConstraintImpl<T extends ConstraintImpl<?>> implements Con
         }
 
         public double getPos() {
-            return clamp ? Mth.clamp(pos.get(), 0, 1) : pos.get();
+            return clamp ? Math.clamp(pos.get(), 0, 1) : pos.get();
         }
 
         public double getStart() {

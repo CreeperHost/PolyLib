@@ -16,7 +16,6 @@
     "FabricBreakSpeedMixin",
     "FabricBrewedPotionMixin",
     "FabricChunkWatchMixin",
-    "FabricCommandExecuteMixin",
     "FabricContainerOpenMixin",
     "FabricCropGrowMixin",
     "FabricDestroyBlockMixin",
@@ -101,7 +100,6 @@
     "client.MixinScreenCharTypedFabric",
     "client.MixinAbstractContainerScreenFabric",
     "client.FabricDebugEntriesMixin",
-    "client.EntryMapAccessor",
     "client.FabricChatComponentMixin",
     "client.FabricChatScreenMixin"
   ],

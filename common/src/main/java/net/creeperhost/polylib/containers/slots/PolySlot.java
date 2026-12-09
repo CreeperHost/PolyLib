@@ -2,6 +2,7 @@ package net.creeperhost.polylib.containers.slots;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -28,7 +29,9 @@ public class PolySlot extends Slot {
     }
 
     public PolySlot(Container container, int index, int xPos, int yPos) {
-        super(container, index, xPos, yPos);
+        super(container, index, xPos, yPos, container instanceof Inventory
+                ? index < 9 ? Section.HOTBAR : index < 36 ? Section.INVENTORY : Section.EQUIPMENT
+                : Section.CONTAINER);
     }
 
     /**

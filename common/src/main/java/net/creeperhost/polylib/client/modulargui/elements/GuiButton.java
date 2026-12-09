@@ -210,7 +210,7 @@ public class GuiButton extends GuiElement<GuiButton> {
         }
 
         if (getPressSound() != null) {
-            mc().getSoundManager().play(SimpleSoundInstance.forUI(getPressSound(), 1F));
+            mc().getSoundManager().play(SimpleSoundInstance.forUI(getPressSound()));
         }
         return consume;
     }
@@ -230,7 +230,7 @@ public class GuiButton extends GuiElement<GuiButton> {
                 consumed = true;
             }
             if (getReleaseSound() != null && (toggleState == null || !toggleState.get())) {
-                mc().getSoundManager().play(SimpleSoundInstance.forUI(getReleaseSound(), 1F));
+                mc().getSoundManager().play(SimpleSoundInstance.forUI(getReleaseSound()));
             }
         }
         pressed = false;

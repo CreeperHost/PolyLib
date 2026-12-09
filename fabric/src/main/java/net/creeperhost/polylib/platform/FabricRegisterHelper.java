@@ -30,7 +30,7 @@ public class FabricRegisterHelper implements IRegisterHelper {
             },
             in -> {
                 byte[] bytes = in.readByteArray();
-                return new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(bytes), in.registryAccess());
+                return new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(bytes), in.registries(), in.ids());
             }
     );
 

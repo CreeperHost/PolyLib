@@ -13,7 +13,7 @@ public class SlotTag extends Slot
 
     public SlotTag(Container container, int i, int j, int k, @NotNull TagKey<Item> tagKey)
     {
-        super(container, i, j, k);
+        super(container, i, j, k, Section.INPUT);
         this.tagKey = tagKey;
     }
 

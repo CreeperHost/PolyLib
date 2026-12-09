@@ -1,8 +1,8 @@
 package net.creeperhost.testmod.init;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.creeperhost.polylib.chat.ChatChannel;
 import net.creeperhost.polylib.chat.ChatMember;
@@ -110,9 +110,9 @@ public final class TestCommands
                 // offline player data test
                 .then(Commands.literal("offlinedata")
                         .then(Commands.literal("set")
-                                .then(Commands.argument("value", IntegerArgumentType.integer())
+                                .then(Commands.argument("value", IntegerArgument.integer())
                                         .executes(TestCommands::testOfflineDataSet)))
-                        .then(Commands.argument("player", StringArgumentType.word())
+                        .then(Commands.argument("player", StringArgument.word())
                                 .executes(TestCommands::testOfflineData)))
                 // player inventory mirror test
                 .then(Commands.literal("mirror").executes(TestCommands::testMirror))
@@ -120,14 +120,14 @@ public final class TestCommands
                 .then(Commands.literal("chat")
                         .then(Commands.literal("list").executes(TestCommands::testChatList))
                         .then(Commands.literal("join")
-                                .then(Commands.argument("channel", StringArgumentType.word())
+                                .then(Commands.argument("channel", StringArgument.word())
                                         .executes(TestCommands::testChatJoin)))
                         .then(Commands.literal("leave")
-                                .then(Commands.argument("channel", StringArgumentType.word())
+                                .then(Commands.argument("channel", StringArgument.word())
                                         .executes(TestCommands::testChatLeave)))
                         .then(Commands.literal("say")
-                                .then(Commands.argument("channel", StringArgumentType.word())
-                                        .then(Commands.argument("message", StringArgumentType.greedyString())
+                                .then(Commands.argument("channel", StringArgument.word())
+                                        .then(Commands.argument("message", StringArgument.greedyString())
                                                 .executes(TestCommands::testChatSay)))))
         );
     }
@@ -1054,7 +1054,7 @@ public final class TestCommands
         CommandSourceStack src = ctx.getSource();
         try
         {
-            String channelName = StringArgumentType.getString(ctx, "channel");
+            String channelName = StringArgument.getString(ctx, "channel");
             Identifier id = Identifier.fromNamespaceAndPath("testmod", channelName);
             ServerPlayer player = src.getPlayerOrException();
 
@@ -1082,7 +1082,7 @@ public final class TestCommands
         CommandSourceStack src = ctx.getSource();
         try
         {
-            String channelName = StringArgumentType.getString(ctx, "channel");
+            String channelName = StringArgument.getString(ctx, "channel");
             Identifier id = Identifier.fromNamespaceAndPath("testmod", channelName);
             ServerPlayer player = src.getPlayerOrException();
 
@@ -1108,8 +1108,8 @@ public final class TestCommands
         CommandSourceStack src = ctx.getSource();
         try
         {
-            String channelName = StringArgumentType.getString(ctx, "channel");
-            String message     = StringArgumentType.getString(ctx, "message");
+            String channelName = StringArgument.getString(ctx, "channel");
+            String message     = StringArgument.getString(ctx, "message");
             Identifier id      = Identifier.fromNamespaceAndPath("testmod", channelName);
             ServerPlayer player = src.getPlayerOrException();
 
@@ -1148,7 +1148,7 @@ public final class TestCommands
     private static int testOfflineDataSet(CommandContext<CommandSourceStack> ctx)
     {
         CommandSourceStack src = ctx.getSource();
-        int value = IntegerArgumentType.getInteger(ctx, "value");
+        int value = IntegerArgument.getInteger(ctx, "value");
         try
         {
             ServerPlayer player = src.getPlayerOrException();
@@ -1168,7 +1168,7 @@ public final class TestCommands
     private static int testOfflineData(CommandContext<CommandSourceStack> ctx)
     {
         CommandSourceStack src = ctx.getSource();
-        String name = StringArgumentType.getString(ctx, "player");
+        String name = StringArgument.getString(ctx, "player");
         MinecraftServer server = ctx.getSource().getServer();
 
         // Try online players first

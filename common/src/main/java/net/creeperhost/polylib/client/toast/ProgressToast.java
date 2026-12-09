@@ -6,7 +6,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -66,11 +66,11 @@ public class ProgressToast implements Toast
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, Font font, long l)
     {
         //x, y, u, v, width, height, texWidth, texHeight
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, 0, 0, 0, 0, width(), height(), width(), height());
+        guiGraphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE, 0, 0, 0, 0, width(), height(), width(), height());
         int wrapWidth = 125;
         int xOffset = 30;
         if (iconResourceLocation != null) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, iconResourceLocation, 5, (height() - 22) / 2, 0, 0, 22, 22, 22, 22);
+            guiGraphics.blit(GuiPipeline.TEXTURED, iconResourceLocation, 5, (height() - 22) / 2, 0, 0, 22, 22, 22, 22);
         } else {
             wrapWidth += 23;
             xOffset -= 23;

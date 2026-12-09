@@ -22,10 +22,10 @@ public class InternalEventListenerClient
         });
         PolyScreenEvents.SCREEN_RENDER_POST.register(ModularGuiInjector::renderPost);
         PolyScreenEvents.SCREEN_KEY_PRESS_AFTER.register((screen, keyCode, scanCode, modifiers) -> {
-            ModularGuiInjector.keyPressed(Minecraft.getInstance(), screen, new KeyEvent(keyCode, scanCode, modifiers));
+            ModularGuiInjector.keyPressed(Minecraft.getInstance(), screen, new KeyEvent(keyCode, scanCode, modifiers, false));
         });
         PolyScreenEvents.SCREEN_KEY_RELEASE_AFTER.register((screen, keyCode, scanCode, modifiers) -> {
-            ModularGuiInjector.keyReleased(Minecraft.getInstance(), screen, new KeyEvent(keyCode, scanCode, modifiers));
+            ModularGuiInjector.keyReleased(Minecraft.getInstance(), screen, new KeyEvent(keyCode, scanCode, modifiers, false));
         });
         PolyScreenEvents.SCREEN_CHAR_TYPED_AFTER.register((screen, codePoint, modifiers) -> {
             ModularGuiInjector.charTyped(Minecraft.getInstance(), screen, new CharacterEvent(codePoint));

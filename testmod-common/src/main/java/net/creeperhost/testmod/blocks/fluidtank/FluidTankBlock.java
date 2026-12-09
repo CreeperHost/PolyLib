@@ -54,7 +54,7 @@ public class FluidTankBlock extends BlockFacing {
 
         if (stack.is(Items.BUCKET)) {
             PolyFluidStack available = storage.drain(FluidManager.BUCKET, true);
-            Item bucket = available.isEmpty() ? Items.AIR : available.getFluid().getBucket();
+            Item bucket = available.isEmpty() ? Items.AIR : BuiltInRegistries.ITEM.getValue(available.getFluid().getBucket());
             if (available.getAmount() == FluidManager.BUCKET && bucket != Items.AIR) {
                 storage.drain(available, false);
                 replaceHeldBucket(player, hand, stack, new ItemStack(bucket));
@@ -131,7 +131,7 @@ public class FluidTankBlock extends BlockFacing {
 
     private Fluid getFluidForBucket(Item item) {
         return BuiltInRegistries.FLUID.stream()
-                .filter(fluid -> fluid != Fluids.EMPTY && fluid.getBucket() == item)
+                .filter(fluid -> fluid != Fluids.EMPTY && BuiltInRegistries.ITEM.getValue(fluid.getBucket()) == item)
                 .findFirst()
                 .orElse(Fluids.EMPTY);
     }

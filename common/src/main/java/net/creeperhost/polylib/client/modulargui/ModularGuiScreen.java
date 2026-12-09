@@ -65,16 +65,17 @@ public class ModularGuiScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        float partialTicks = graphics.partialTicks();
         GuiRender render = new GuiRender(graphics);
         modularGui.render(render, partialTicks);
         modularGui.renderOverlay(render, partialTicks);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         if (modularGui.renderBackground()) {
-            super.extractBackground(guiGraphics, i, j, f);
+            super.extractBackground(guiGraphics);
         }
     }
 

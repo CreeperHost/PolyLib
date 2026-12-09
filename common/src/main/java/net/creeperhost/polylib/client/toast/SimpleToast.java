@@ -7,7 +7,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -52,11 +52,11 @@ public class SimpleToast implements Toast {
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, Font font, long l) {
         //x, y, u, v, width, height, texWidth, texHeight
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, 0, 0, 0, 0, width(), height(), width(), height());
+        guiGraphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE, 0, 0, 0, 0, width(), height(), width(), height());
         int wrapWidth = 125;
         int xOffset = 30;
         if (iconResourceLocation != null) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, iconResourceLocation, 5, (height() - 22) / 2, 0, 0, 22, 22, 22, 22);
+            guiGraphics.blit(GuiPipeline.TEXTURED, iconResourceLocation, 5, (height() - 22) / 2, 0, 0, 22, 22, 22, 22);
         } else if (!displayIconStack.isEmpty()) {
             new GuiRender(guiGraphics).renderItem(displayIconStack, 5, (height() - 22) / 2D, 22);
         } else {
@@ -74,10 +74,10 @@ public class SimpleToast implements Toast {
                 guiGraphics.text(Minecraft.getInstance().font, list.getFirst(), xOffset, 18, -1);
             } else {
                 if (l < 1500L) {
-                    int k = Mth.floor(Mth.clamp((float) (1500L - l) / 300.0f, 0.0f, 1.0f) * 255.0f) << 24 | 0x4000000;
+                    int k = Mth.floor(Math.clamp((float) (1500L - l) / 300.0f, 0.0f, 1.0f) * 255.0f) << 24 | 0x4000000;
                     guiGraphics.text(Minecraft.getInstance().font, title, xOffset, 11, n | k);
                 } else {
-                    int k = Mth.floor(Mth.clamp((float) (l - 1500L) / 300.0f, 0.0f, 1.0f) * 252.0f) << 24 | 0x4000000;
+                    int k = Mth.floor(Math.clamp((float) (l - 1500L) / 300.0f, 0.0f, 1.0f) * 252.0f) << 24 | 0x4000000;
                     int m = this.height() / 2 - list.size() * font.lineHeight / 2;
                     for (FormattedCharSequence formattedCharSequence : list) {
                         guiGraphics.text(Minecraft.getInstance().font, formattedCharSequence, xOffset, m, 0xFFFFFF | k);

@@ -27,7 +27,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.AbstractLevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
@@ -36,6 +36,7 @@ import net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import com.mojang.blaze3d.vertex.PoseStack;
 
 public class PolyLibClientFabric
 {
@@ -61,10 +62,10 @@ public class PolyLibClientFabric
             ScreenEvents.afterTick(screen).register(s -> PolyScreenEvents.SCREEN_TICK_AFTER.invoker().onScreenTickAfter(s));
 
             // Screen render events — required by ModularGuiInjector to draw injected GUIs
-            ScreenEvents.beforeExtract(screen).register((s, gg, mx, my, pt) ->
-                    PolyScreenEvents.SCREEN_RENDER_PRE.invoker().onScreenRenderPre(s, gg, mx, my, pt));
-            ScreenEvents.afterExtract(screen).register((s, gg, mx, my, pt) ->
-                    PolyScreenEvents.SCREEN_RENDER_POST.invoker().onScreenRenderPost(s, gg, mx, my, pt));
+            ScreenEvents.beforeExtract(screen).register((s, gg) ->
+                    PolyScreenEvents.SCREEN_RENDER_PRE.invoker().onScreenRenderPre(s, gg, gg.mouseX(), gg.mouseY(), gg.partialTicks()));
+            ScreenEvents.afterExtract(screen).register((s, gg) ->
+                    PolyScreenEvents.SCREEN_RENDER_POST.invoker().onScreenRenderPost(s, gg, gg.mouseX(), gg.mouseY(), gg.partialTicks()));
 
             // Keyboard
             ScreenKeyboardEvents.allowKeyPress(screen).register((s, ke) -> {
@@ -178,18 +179,13 @@ public class PolyLibClientFabric
 
         // PolyLib render events
         LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(ctx ->
-                PolyRenderEvents.AFTER_TRANSLUCENT_PARTICLES.invoker().onRender(ctx.poseStack()));
+                PolyRenderEvents.AFTER_TRANSLUCENT_PARTICLES.invoker().onRender(renderPose(ctx)));
 
         LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(ctx ->
-                PolyRenderEvents.AFTER_TRANSLUCENT_BLOCKS.invoker().onRender(ctx.poseStack()));
+                PolyRenderEvents.AFTER_TRANSLUCENT_BLOCKS.invoker().onRender(renderPose(ctx)));
 
         LevelRenderEvents.AFTER_OPAQUE_TERRAIN.register(ctx ->
-        {
-            if (ctx instanceof LevelRenderContext renderCtx)
-            {
-                PolyRenderEvents.AFTER_OPAQUE_BLOCKS.invoker().onRender(renderCtx.poseStack());
-            }
-        });
+                PolyRenderEvents.AFTER_OPAQUE_BLOCKS.invoker().onRender(renderPose(ctx)));
 
         // ── T16: Client lifecycle ──────────────────────────────────────────────
         ClientLifecycleEvents.CLIENT_STARTED.register(mc ->
@@ -307,5 +303,10 @@ public class PolyLibClientFabric
             PolyEntityRenderEvents.ALLOW_CAPE_RENDER.invoker().onAllowCapeRender(renderState, capeCtx);
             return !capeCtx.isCancelled();
         });
+    }
+    private static PoseStack renderPose(AbstractLevelRenderContext context) {
+        var pose = new PoseStack();
+        pose.mulPose(context.levelState().cameraRenderState.viewRotationMatrix);
+        return pose;
     }
 }

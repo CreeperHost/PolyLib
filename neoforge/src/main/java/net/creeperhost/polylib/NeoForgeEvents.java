@@ -1290,15 +1290,6 @@ public class NeoForgeEvents
     // Tier 8: Chat / World
     // =========================================================================
 
-    @SubscribeEvent
-    public static void onCommandEvent(CommandEvent event)
-    {
-        String[] cmd = { event.getParseResults().getReader().getString() };
-        CancelContext ctx = new CancelContext();
-        PolyChatEvents.COMMAND_EXECUTE.invoker().onCommandExecute(
-                event.getParseResults().getContext().getSource(), cmd, ctx);
-        if (ctx.isCancelled()) event.setCanceled(true);
-    }
 
     @SubscribeEvent
     public static void onGameRuleChanged(GameRuleChangedEvent event)

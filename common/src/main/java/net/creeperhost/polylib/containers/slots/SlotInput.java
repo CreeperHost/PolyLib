@@ -7,6 +7,6 @@ public class SlotInput extends Slot
 {
     public SlotInput(Container container, int i, int j, int k)
     {
-        super(container, i, j, k);
+        super(container, i, j, k, Section.INPUT);
     }
 }

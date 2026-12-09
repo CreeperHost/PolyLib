@@ -10,10 +10,11 @@ transitive-accessible field net/minecraft/client/gui/screens/inventory/AbstractC
 transitive-mutable field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen imageHeight I
 transitive-accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen quickCraftingRemainder I
 transitive-accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen quickCraftingType I
+transitive-accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen isQuickCrafting Z
 transitive-accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen quickCraftSlots Ljava/util/Set;
 transitive-accessible method net/minecraft/client/gui/screens/inventory/AbstractContainerScreen recalculateQuickCraftRemaining ()V
 transitive-accessible field net/minecraft/client/gui/GuiGraphicsExtractor minecraft Lnet/minecraft/client/Minecraft;
-transitive-accessible method net/minecraft/client/gui/GuiGraphicsExtractor innerBlit (Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIFFFFI)V
+transitive-accessible method net/minecraft/client/gui/GuiGraphicsExtractor innerBlit (Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIFFFFI)V
 transitive-accessible method net/minecraft/world/inventory/AbstractContainerMenu addSlot (Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
 transitive-accessible field net/minecraft/client/gui/components/AbstractSelectionList defaultEntryHeight I
 transitive-mutable field net/minecraft/client/gui/components/AbstractSelectionList defaultEntryHeight I
@@ -26,5 +27,5 @@ transitive-accessible class net/minecraft/world/level/block/entity/BlockEntityTy
 
 transitive-accessible class net/minecraft/world/item/CreativeModeTab$Output
 transitive-accessible class net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor
-transitive-accessible method net/minecraft/client/gui/screens/MenuScreens register (Lnet/minecraft/world/inventory/MenuType;Lnet/minecraft/client/gui/screens/MenuScreens$ScreenConstructor;)V
+transitive-accessible method net/minecraft/client/gui/screens/MenuScreens register (Lnet/minecraft/core/WritableRegistry;Lnet/minecraft/world/inventory/MenuType;Lnet/minecraft/client/gui/screens/MenuScreens$ScreenConstructor;)V
 transitive-accessible class net/minecraft/client/gui/Hud$HeartType

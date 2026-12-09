@@ -13,10 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ChatComponent.class)
 public class FabricChatComponentMixin {
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
             at = @At("HEAD"), cancellable = true)
     private void polylib$suppressVanillaChatRender(
-            GuiGraphicsExtractor graphics, Font font, int ticks, int mouseX, int mouseY,
+            GuiGraphicsExtractor graphics, Font font, int ticks,
             ChatComponent.DisplayMode displayMode, boolean changeCursor,
             CallbackInfo ci) {
         ChatTabRegistry reg = ChatTabRegistry.get();

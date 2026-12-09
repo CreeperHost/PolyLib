@@ -25,9 +25,9 @@ public interface PolyDebugDisplayer
     void addPriorityLine(String text);
 
     /**
-     * Appends a collection of lines to an existing named group.
+     * Appends a collection of lines to a vanilla debug group.
      * The group is identified by its {@link Identifier} key
-     * (e.g. {@code DebugEntrySystemSpecs#GROUP}).
+     * (e.g. {@code minecraft:system_specs}).
      * If the group does not exist, the lines are silently dropped.
      *
      * @param group namespaced key of the target group

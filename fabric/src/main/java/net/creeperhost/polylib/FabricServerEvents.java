@@ -386,7 +386,7 @@ public final class FabricServerEvents
         });
 
         // SERVER_CHAT: FabricServerChatMixin
-        // COMMAND_EXECUTE: FabricCommandExecuteMixin
+        // COMMAND_EXECUTE: shared CommandExecuteMixin
         // BONE_MEAL: FabricBoneMealMixin
         // SWEEP_ATTACK: FabricSweepAttackMixin
         // ADVANCEMENT_EARN: FabricAdvancementEarnMixin

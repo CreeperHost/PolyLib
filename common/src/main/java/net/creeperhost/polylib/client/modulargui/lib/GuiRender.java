@@ -1,6 +1,5 @@
 package net.creeperhost.polylib.client.modulargui.lib;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.creeperhost.polylib.client.modulargui.lib.geometry.Borders;
 import net.creeperhost.polylib.client.modulargui.lib.geometry.Rectangle;
 import net.creeperhost.polylib.client.modulargui.sprite.Material;
@@ -14,7 +13,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
@@ -50,7 +49,7 @@ import java.util.stream.Collectors;
  */
 public class GuiRender {
     private final GuiGraphicsExtractor wrapped;
-    //    public static final RenderType SOLID = create("gui", 786432, RenderPipelines.GUI, RenderType.CompositeState.builder().createCompositeState(false));
+    //    public static final RenderType SOLID = create("gui", 786432, GuiPipeline.DEFAULT, RenderType.CompositeState.builder().createCompositeState(false));
 //
 //    //Used for things like events that require the vanilla GuiGraphics
 //    private final RenderWrapper renderWrapper;
@@ -168,13 +167,13 @@ public class GuiRender {
      * Fill rectangle with solid colour
      */
     public void rect(Rectangle rectangle, int colour) {
-        this.rect(RenderPipelines.GUI, rectangle.x(), rectangle.y(), rectangle.width(), rectangle.height(), colour);
+        this.rect(GuiPipeline.DEFAULT, rectangle.x(), rectangle.y(), rectangle.width(), rectangle.height(), colour);
     }
 
     /**
      * Fill rectangle with solid colour
      */
-    public void rect(RenderPipeline type, Rectangle rectangle, int colour) {
+    public void rect(GuiPipeline type, Rectangle rectangle, int colour) {
         this.rect(type, rectangle.x(), rectangle.y(), rectangle.width(), rectangle.height(), colour);
     }
 
@@ -182,13 +181,13 @@ public class GuiRender {
      * Fill rectangle with solid colour
      */
     public void rect(double x, double y, double width, double height, int colour) {
-        this.fill(RenderPipelines.GUI, x, y, x + width, y + height, colour);
+        this.fill(GuiPipeline.DEFAULT, x, y, x + width, y + height, colour);
     }
 
     /**
      * Fill rectangle with solid colour
      */
-    public void rect(RenderPipeline type, double x, double y, double width, double height, int colour) {
+    public void rect(GuiPipeline type, double x, double y, double width, double height, int colour) {
         this.fill(type, x, y, x + width, y + height, colour);
     }
 
@@ -196,13 +195,13 @@ public class GuiRender {
      * Fill area with solid colour
      */
     public void fill(double xMin, double yMin, double xMax, double yMax, int colour) {
-        this.fill(RenderPipelines.GUI, xMin, yMin, xMax, yMax, colour);
+        this.fill(GuiPipeline.DEFAULT, xMin, yMin, xMax, yMax, colour);
     }
 
     /**
      * Fill area with solid colour
      */
-    public void fill(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int colour) {
+    public void fill(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int colour) {
 //        if (xMax < xMin) {
 //            double min = xMax;
 //            xMax = xMin;
@@ -228,14 +227,14 @@ public class GuiRender {
      * Fill area with colour gradient from top to bottom
      */
     public void gradientFillV(double xMin, double yMin, double xMax, double yMax, int topColour, int bottomColour) {
-//        this.gradientFillV(RenderPipelines.GUI, xMin, yMin, xMax, yMax, topColour, bottomColour);
+//        this.gradientFillV(GuiPipeline.DEFAULT, xMin, yMin, xMax, yMax, topColour, bottomColour);
         wrapped.fillGradient((int) xMin, (int) yMin, (int) xMax, (int) yMax, topColour, bottomColour);
     }
 //
 //    /**
 //     * Fill area with colour gradient from top to bottom
 //     */
-//    public void gradientFillV(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int topColour, int bottomColour) {
+//    public void gradientFillV(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int topColour, int bottomColour) {
 //        VertexConsumer buffer = buffers().getBuffer(type);
 //        float sA = (float) ARGB.alpha(topColour) / 255.0F;
 //        float sR = (float) ARGB.red(topColour) / 255.0F;
@@ -257,13 +256,13 @@ public class GuiRender {
 //     * Fill area with colour gradient from left to right
 //     */
 //    public void gradientFillH(double xMin, double yMin, double xMax, double yMax, int leftColour, int rightColour) {
-//        this.gradientFillH(RenderPipelines.GUI, xMin, yMin, xMax, yMax, leftColour, rightColour);
+//        this.gradientFillH(GuiPipeline.DEFAULT, xMin, yMin, xMax, yMax, leftColour, rightColour);
 //    }
 //
 //    /**
 //     * Fill area with colour gradient from left to right
 //     */
-//    public void gradientFillH(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int leftColour, int rightColour) {
+//    public void gradientFillH(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int leftColour, int rightColour) {
 //        VertexConsumer buffer = buffers().getBuffer(type);
 //        float sA = (float) ARGB.alpha(leftColour) / 255.0F;
 //        float sR = (float) ARGB.red(leftColour) / 255.0F;
@@ -298,14 +297,14 @@ public class GuiRender {
     /**
      * Draw a bordered rectangle of specified with specified border width, border colour and fill colour.
      */
-    public void borderRect(RenderPipeline type, Rectangle rectangle, double borderWidth, int fillColour, int borderColour) {
+    public void borderRect(GuiPipeline type, Rectangle rectangle, double borderWidth, int fillColour, int borderColour) {
         borderFill(type, rectangle.x(), rectangle.y(), rectangle.xMax(), rectangle.yMax(), borderWidth, fillColour, borderColour);
     }
 
     /**
      * Draw a bordered rectangle of specified with specified border width, border colour and fill colour.
      */
-    public void borderRect(RenderPipeline type, double x, double y, double width, double height, double borderWidth, int fillColour, int borderColour) {
+    public void borderRect(GuiPipeline type, double x, double y, double width, double height, double borderWidth, int fillColour, int borderColour) {
         borderFill(type, x, y, x + width, y + height, borderWidth, fillColour, borderColour);
     }
 
@@ -313,13 +312,13 @@ public class GuiRender {
      * Draw a border of specified with, fill internal area with solid colour.
      */
     public void borderFill(double xMin, double yMin, double xMax, double yMax, double borderWidth, int fillColour, int borderColour) {
-        borderFill(RenderPipelines.GUI, xMin, yMin, xMax, yMax, borderWidth, fillColour, borderColour);
+        borderFill(GuiPipeline.DEFAULT, xMin, yMin, xMax, yMax, borderWidth, fillColour, borderColour);
     }
 
     /**
      * Draw a border of specified with, fill internal area with solid colour.
      */
-    public void borderFill(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int fillColour, int borderColour) {
+    public void borderFill(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int fillColour, int borderColour) {
 //        if (batchDraw) { //Draw batched for efficiency, unless already doing a batch draw.
         borderFillInternal(type, xMin, yMin, xMax, yMax, borderWidth, fillColour, borderColour);
 //        } else {
@@ -327,7 +326,7 @@ public class GuiRender {
 //        }
     }
 
-    private void borderFillInternal(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int fillColour, int borderColour) {
+    private void borderFillInternal(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int fillColour, int borderColour) {
         fill(type, xMin, yMin, xMax, yMin + borderWidth, borderColour);                                             //Top
         fill(type, xMin, yMin + borderWidth, xMin + borderWidth, yMax - borderWidth, borderColour);                 //Left
         fill(type, xMin, yMax - borderWidth, xMax, yMax, borderColour);                                             //Bottom
@@ -342,7 +341,7 @@ public class GuiRender {
      * This can also be used to render things like buttons that appear to actually "push in" when you press them.
      */
     public void shadedRect(Rectangle rectangle, double borderWidth, int topLeftColour, int bottomRightColour, int fillColour) {
-        shadedFill(RenderPipelines.GUI, rectangle.x(), rectangle.y(), rectangle.xMax(), rectangle.yMax(), borderWidth, topLeftColour, bottomRightColour, midColour(topLeftColour, bottomRightColour), fillColour);
+        shadedFill(GuiPipeline.DEFAULT, rectangle.x(), rectangle.y(), rectangle.xMax(), rectangle.yMax(), borderWidth, topLeftColour, bottomRightColour, midColour(topLeftColour, bottomRightColour), fillColour);
     }
 
     /**
@@ -351,7 +350,7 @@ public class GuiRender {
      * This can also be used to render things like buttons that appear to actually "push in" when you press them.
      */
     public void shadedRect(double x, double y, double width, double height, double borderWidth, int topLeftColour, int bottomRightColour, int fillColour) {
-        shadedFill(RenderPipelines.GUI, x, y, x + width, y + height, borderWidth, topLeftColour, bottomRightColour, midColour(topLeftColour, bottomRightColour), fillColour);
+        shadedFill(GuiPipeline.DEFAULT, x, y, x + width, y + height, borderWidth, topLeftColour, bottomRightColour, midColour(topLeftColour, bottomRightColour), fillColour);
     }
 
     /**
@@ -360,7 +359,7 @@ public class GuiRender {
      * This can also be used to render things like buttons that appear to actually "push in" when you press them.
      */
     public void shadedRect(Rectangle rectangle, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour) {
-        shadedFill(RenderPipelines.GUI, rectangle.x(), rectangle.y(), rectangle.xMax(), rectangle.yMax(), borderWidth, topLeftColour, bottomRightColour, cornerMixColour, fillColour);
+        shadedFill(GuiPipeline.DEFAULT, rectangle.x(), rectangle.y(), rectangle.xMax(), rectangle.yMax(), borderWidth, topLeftColour, bottomRightColour, cornerMixColour, fillColour);
     }
 
     /**
@@ -369,7 +368,7 @@ public class GuiRender {
      * This can also be used to render things like buttons that appear to actually "push in" when you press them.
      */
     public void shadedRect(double x, double y, double width, double height, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour) {
-        shadedFill(RenderPipelines.GUI, x, y, x + width, y + height, borderWidth, topLeftColour, bottomRightColour, cornerMixColour, fillColour);
+        shadedFill(GuiPipeline.DEFAULT, x, y, x + width, y + height, borderWidth, topLeftColour, bottomRightColour, cornerMixColour, fillColour);
     }
 
     /**
@@ -377,7 +376,7 @@ public class GuiRender {
      * Example Usage: render.shadedFill(0, 0, 18, 18, 1, 0xFF373737, 0xFFffffff, 0xFF8b8b8b, 0xFF8b8b8b); //Renders a vanilla style inventory slot
      * This can also be used to render things like buttons that appear to actually "push in" when you press them.
      */
-    public void shadedRect(RenderPipeline type, double x, double y, double width, double height, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour) {
+    public void shadedRect(GuiPipeline type, double x, double y, double width, double height, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour) {
         shadedFill(type, x, y, x + width, y + height, borderWidth, topLeftColour, bottomRightColour, cornerMixColour, fillColour);
     }
 
@@ -387,7 +386,7 @@ public class GuiRender {
      * This can also be used to render things like buttons that appear to actually "push in" when you press them.
      */
     public void shadedFill(double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int fillColour) {
-        shadedFill(RenderPipelines.GUI, xMin, yMin, xMax, yMax, borderWidth, topLeftColour, bottomRightColour, midColour(topLeftColour, bottomRightColour), fillColour);
+        shadedFill(GuiPipeline.DEFAULT, xMin, yMin, xMax, yMax, borderWidth, topLeftColour, bottomRightColour, midColour(topLeftColour, bottomRightColour), fillColour);
     }
 
     /**
@@ -396,7 +395,7 @@ public class GuiRender {
      * This can also be used to render things like buttons that appear to actually "push in" when you press them.
      */
     public void shadedFill(double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour) {
-        shadedFill(RenderPipelines.GUI, xMin, yMin, xMax, yMax, borderWidth, topLeftColour, bottomRightColour, cornerMixColour, fillColour);
+        shadedFill(GuiPipeline.DEFAULT, xMin, yMin, xMax, yMax, borderWidth, topLeftColour, bottomRightColour, cornerMixColour, fillColour);
     }
 
     /**
@@ -404,7 +403,7 @@ public class GuiRender {
      * Example Usage: render.shadedFill(0, 0, 18, 18, 1, 0xFF373737, 0xFFffffff, 0xFF8b8b8b, 0xFF8b8b8b); //Renders a vanilla style inventory slot
      * This can also be used to render things like buttons that appear to actually "push in" when you press them.
      */
-    public void shadedFill(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour) {
+    public void shadedFill(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour) {
 //        if (batchDraw) { //Draw batched for efficiency, unless already doing a batch draw.
         shadedFillInternal(type, xMin, yMin, xMax, yMax, borderWidth, topLeftColour, bottomRightColour, cornerMixColour, fillColour);
 //        } else {
@@ -412,7 +411,7 @@ public class GuiRender {
 //        }
     }
 
-    public void shadedFillInternal(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour) {
+    public void shadedFillInternal(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour) {
         fill(type, xMin, yMin, xMax - borderWidth, yMin + borderWidth, topLeftColour);                               //Top
         fill(type, xMin, yMin + borderWidth, xMin + borderWidth, yMax - borderWidth, topLeftColour);                 //Left
         fill(type, xMin + borderWidth, yMax - borderWidth, xMax, yMax, bottomRightColour);                           //Bottom
@@ -469,13 +468,13 @@ public class GuiRender {
 
     //=== Textured geometry ===//
 
-    //Sprite plus RenderPipeline
+    //Sprite plus GuiPipeline
 
     /**
      * Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      */
-    public void spriteRect(RenderPipeline type, Rectangle rectangle, TextureAtlasSprite sprite) {
+    public void spriteRect(GuiPipeline type, Rectangle rectangle, TextureAtlasSprite sprite) {
         spriteRect(type, rectangle.x(), rectangle.y(), rectangle.width(), rectangle.height(), sprite, 1F, 1F, 1F, 1F);
     }
 
@@ -483,7 +482,7 @@ public class GuiRender {
      * Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      */
-    public void spriteRect(RenderPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, int argb) {
+    public void spriteRect(GuiPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, int argb) {
         spriteRect(type, rectangle.x(), rectangle.y(), rectangle.width(), rectangle.height(), sprite, r(argb), g(argb), b(argb), a(argb));
     }
 
@@ -491,7 +490,7 @@ public class GuiRender {
      * Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      */
-    public void spriteRect(RenderPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
+    public void spriteRect(GuiPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
         spriteRect(type, rectangle.x(), rectangle.y(), rectangle.width(), rectangle.height(), sprite, red, green, blue, alpha);
     }
 
@@ -499,7 +498,7 @@ public class GuiRender {
      * Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      */
-    public void spriteRect(RenderPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite) {
+    public void spriteRect(GuiPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite) {
         spriteRect(type, x, y, width, height, sprite, 1F, 1F, 1F, 1F);
     }
 
@@ -507,7 +506,7 @@ public class GuiRender {
      * Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      */
-    public void spriteRect(RenderPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, int argb) {
+    public void spriteRect(GuiPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, int argb) {
         spriteRect(type, x, y, width, height, sprite, r(argb), g(argb), b(argb), a(argb));
     }
 
@@ -515,7 +514,7 @@ public class GuiRender {
      * Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      */
-    public void spriteRect(RenderPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
+    public void spriteRect(GuiPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
         sprite(type, x, y, x + width, y + height, sprite, red, green, blue, alpha);
     }
 
@@ -523,7 +522,7 @@ public class GuiRender {
      * Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      */
-    public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite) {
+    public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite) {
         sprite(type, xMin, yMin, xMax, yMax, sprite, 1F, 1F, 1F, 1F);
     }
 
@@ -531,7 +530,7 @@ public class GuiRender {
      * Draws a TextureAtlasSprite using the given render type, a Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      */
-    public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb) {
+    public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb) {
         sprite(type, xMin, yMin, xMax, yMax, sprite, r(argb), g(argb), b(argb), a(argb));
     }
 
@@ -539,7 +538,7 @@ public class GuiRender {
      * Draws a TextureAtlasSprite using the given render type, a Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      */
-    public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
+    public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
 //        VertexConsumer buffer = buffers().getBuffer(type);
 //        Matrix4f mat = pose.last().pose();
 //        buffer.addVertex(mat, (float) xMax, (float) yMax, 0).setColor(red, green, blue, alpha).setUv(sprite.getU1(), sprite.getV1());  //R-B
@@ -558,7 +557,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void spriteRect(RenderPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite) {
+//    public void spriteRect(GuiPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite) {
 //        spriteRect(type, rectangle.x(), rectangle.y(), rectangle.width(), rectangle.height(), rotation, sprite, 1F, 1F, 1F, 1F);
 //    }
 //
@@ -568,7 +567,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void spriteRect(RenderPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, int argb) {
+//    public void spriteRect(GuiPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, int argb) {
 //        spriteRect(type, rectangle.x(), rectangle.y(), rectangle.width(), rectangle.height(), rotation, sprite, r(argb), g(argb), b(argb), a(argb));
 //    }
 //
@@ -578,7 +577,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void spriteRect(RenderPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
+//    public void spriteRect(GuiPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
 //        spriteRect(type, rectangle.x(), rectangle.y(), rectangle.width(), rectangle.height(), rotation, sprite, red, green, blue, alpha);
 //    }
 //
@@ -588,7 +587,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void spriteRect(RenderPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite) {
+//    public void spriteRect(GuiPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite) {
 //        spriteRect(type, x, y, width, height, rotation, sprite, 1F, 1F, 1F, 1F);
 //    }
 //
@@ -598,7 +597,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void spriteRect(RenderPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, int argb) {
+//    public void spriteRect(GuiPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, int argb) {
 //        spriteRect(type, x, y, width, height, rotation, sprite, r(argb), g(argb), b(argb), a(argb));
 //    }
 //
@@ -608,7 +607,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void spriteRect(RenderPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
+//    public void spriteRect(GuiPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
 //        sprite(type, x, y, x + width, y + height, rotation, sprite, red, green, blue, alpha);
 //    }
 //
@@ -618,7 +617,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite) {
+//    public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite) {
 //        sprite(type, xMin, yMin, xMax, yMax, rotation, sprite, 1F, 1F, 1F, 1F);
 //    }
 //
@@ -628,7 +627,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int argb) {
+//    public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int argb) {
 //        sprite(type, xMin, yMin, xMax, yMax, rotation, sprite, r(argb), g(argb), b(argb), a(argb));
 //    }
 //
@@ -638,7 +637,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
+//    public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
 //        float[] u = {sprite.getU0(), sprite.getU1(), sprite.getU1(), sprite.getU0()};
 //        float[] v = {sprite.getV1(), sprite.getV1(), sprite.getV0(), sprite.getV0()};
 //        VertexConsumer buffer = buffers().getBuffer(type);
@@ -660,12 +659,12 @@ public class GuiRender {
 //     * Draws a subsection of a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
 //     * Texture will be resized / reshaped as appropriate to fit the defined area.
 //     * <p>
-//     * This is similar to {@link #partialSprite(RenderPipeline, double, double, double, double, TextureAtlasSprite, float, float, float, float, int)}
+//     * This is similar to {@link #partialSprite(GuiPipeline, double, double, double, double, TextureAtlasSprite, float, float, float, float, int)}
 //     * Except the input uv values are in texture coordinates. So to draw a full 16x16 sprite with this you would supply 0, 0, 16, 16
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int texXMin, int texYMin, int texXMax, int texYMax, int argb) {
+//    public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int texXMin, int texYMin, int texXMax, int texYMax, int argb) {
 //        float width = sprite.contents().width();
 //        float height = sprite.contents().height();
 //        partialSprite(type, xMin, yMin, xMax, yMax, rotation, sprite, texXMin / width, texYMin / height, texXMax / width, texYMax / height, argb);
@@ -679,7 +678,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb) {
+//    public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb) {
 //        partialSprite(type, xMin, yMin, xMax, yMax, rotation, sprite, uMin, vMin, uMax, vMax, r(argb), g(argb), b(argb), a(argb));
 //    }
 //
@@ -690,7 +689,7 @@ public class GuiRender {
 //     *
 //     * @param rotation Rotates sprite clockwise in 90 degree steps.
 //     */
-//    public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float left, float top, float right, float bottom, float red, float green, float blue, float alpha) {
+//    public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float left, float top, float right, float bottom, float red, float green, float blue, float alpha) {
 //        VertexConsumer buffer = buffers().getBuffer(type);
 //        Matrix4f mat = pose.last().pose();
 //        rotation = Math.floorMod(rotation, 4);
@@ -720,10 +719,10 @@ public class GuiRender {
      * Draws a subsection of a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      * <p>
-     * This is similar to {@link #partialSprite(RenderPipeline, double, double, double, double, TextureAtlasSprite, float, float, float, float, int)}
+     * This is similar to {@link #partialSprite(GuiPipeline, double, double, double, double, TextureAtlasSprite, float, float, float, float, int)}
      * Except the input uv values are in texture coordinates. So to draw a full 16x16 sprite with this you would supply 0, 0, 16, 16
      */
-    public void partialSpriteTex(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, int argb) {
+    public void partialSpriteTex(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, int argb) {
         partialSpriteTex(type, xMin, yMin, xMax, yMax, sprite, texXMin, texYMin, texXMax, texYMax, r(argb), g(argb), b(argb), a(argb));
     }
 
@@ -731,10 +730,10 @@ public class GuiRender {
      * Draws a subsection of a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      * <p>
-     * This is similar to {@link #partialSprite(RenderPipeline, double, double, double, double, TextureAtlasSprite, float, float, float, float, int)}
+     * This is similar to {@link #partialSprite(GuiPipeline, double, double, double, double, TextureAtlasSprite, float, float, float, float, int)}
      * Except the input uv values are in texture coordinates. So to draw a full 16x16 sprite with this you would supply 0, 0, 16, 16
      */
-    public void partialSpriteTex(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, float red, float green, float blue, float alpha) {
+    public void partialSpriteTex(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, float red, float green, float blue, float alpha) {
         int width = sprite.contents().width();
         int height = sprite.contents().height();
         partialSprite(type, xMin, yMin, xMax, yMax, sprite, (float) texXMin / width, (float) texYMin / height, (float) texXMax / width, (float) texYMax / height, red, green, blue, alpha);
@@ -745,7 +744,7 @@ public class GuiRender {
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      * Valid input u/v value range is 0 to 1 [0, 0, 1, 1 would render the full sprite]
      */
-    public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb) {
+    public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb) {
         partialSprite(type, xMin, yMin, xMax, yMax, sprite, uMin, vMin, uMax, vMax, r(argb), g(argb), b(argb), a(argb));
     }
 
@@ -754,7 +753,7 @@ public class GuiRender {
      * Texture will be resized / reshaped as appropriate to fit the defined area.
      * Valid input u/v value range is 0 to 1 [0, 0, 1, 1 would render the full sprite]
      */
-    public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, float red, float green, float blue, float alpha) {
+    public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, float red, float green, float blue, float alpha) {
 //        VertexConsumer buffer = buffers().getBuffer(type);
 //        Matrix4f mat = pose.last().pose();
         float u0 = sprite.getU0();
@@ -775,7 +774,7 @@ public class GuiRender {
      * Draw a sprite tiled to fit the specified area.
      * Sprite is drawn from the top-left so sprite will be tiled right and down.
      */
-    public void tileSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb) {
+    public void tileSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb) {
         tileSprite(type, xMin, yMin, xMax, yMax, sprite, sprite.contents().width(), sprite.contents().height(), argb);
     }
 
@@ -786,7 +785,7 @@ public class GuiRender {
      * @param textureWidth  Set base width of the sprite texture in pixels
      * @param textureHeight Set base height of the sprite texture in pixels
      */
-    public void tileSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, int argb) {
+    public void tileSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, int argb) {
         tileSprite(type, xMin, yMin, xMax, yMax, sprite, textureWidth, textureHeight, r(argb), g(argb), b(argb), a(argb));
     }
 
@@ -794,7 +793,7 @@ public class GuiRender {
      * Draw a sprite tiled to fit the specified area.
      * Sprite is drawn from the top-left so sprite will be tiled right and down.
      */
-    public void tileSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
+    public void tileSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha) {
         tileSprite(type, xMin, yMin, xMax, yMax, sprite, sprite.contents().width(), sprite.contents().height(), red, green, blue, alpha);
     }
 
@@ -805,7 +804,7 @@ public class GuiRender {
      * @param textureWidth  Set base width of the sprite texture in pixels
      * @param textureHeight Set base height of the sprite texture in pixels
      */
-    public void tileSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, float red, float green, float blue, float alpha) {
+    public void tileSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, float red, float green, float blue, float alpha) {
         double width = xMax - xMin;
         double height = yMax - yMin;
         if (width <= textureWidth && height <= textureHeight) {
@@ -1591,10 +1590,10 @@ public class GuiRender {
         int blue1 = colour1 & 255;
         int blue2 = colour2 & 255;
 
-        int alpha = Mth.clamp(alpha1 + (subtract ? -alpha2 : alpha2), 0, 255);
-        int red = Mth.clamp(red1 + (subtract ? -red2 : red2), 0, 255);
-        int green = Mth.clamp(green1 + (subtract ? -green2 : green2), 0, 255);
-        int blue = Mth.clamp(blue1 + (subtract ? -blue2 : blue2), 0, 255);
+        int alpha = Math.clamp(alpha1 + (subtract ? -alpha2 : alpha2), 0, 255);
+        int red = Math.clamp(red1 + (subtract ? -red2 : red2), 0, 255);
+        int green = Math.clamp(green1 + (subtract ? -green2 : green2), 0, 255);
+        int blue = Math.clamp(blue1 + (subtract ? -blue2 : blue2), 0, 255);
 
         return (alpha & 0xFF) << 24 | (red & 0xFF) << 16 | (green & 0xFF) << 8 | blue & 0xFF;
     }
@@ -1638,12 +1637,12 @@ public class GuiRender {
 
     //Render Type Builders
 
-    public static RenderPipeline guiSolidPipe() {
-        return RenderPipelines.GUI;
+    public static GuiPipeline guiSolidPipe() {
+        return GuiPipeline.DEFAULT;
     }
 
-    public static RenderPipeline guiTexPipe() {
-        return RenderPipelines.GUI_TEXTURED;
+    public static GuiPipeline guiTexPipe() {
+        return GuiPipeline.TEXTURED;
     }
 
     //TODO
@@ -1654,13 +1653,13 @@ public class GuiRender {
     //TODO
     //I'm not ready to deal with foguring out rener pipelines yet, so for now... Yoink!
 //    private static final Function<Identifier, RenderType> GUI_TEXTURED = Util.memoize((arg) ->
-//            create("gui_textured", 786432, RenderPipelines.GUI_TEXTURED, RenderType.CompositeState.builder().setTextureState(new RenderStateShard.TextureStateShard(arg, false)).createCompositeState(false)));
+//            create("gui_textured", 786432, GuiPipeline.TEXTURED, RenderType.CompositeState.builder().setTextureState(new RenderStateShard.TextureStateShard(arg, false)).createCompositeState(false)));
 //
-//    private static RenderType.CompositeRenderType create(String string, int i, RenderPipeline renderPipeline, RenderType.CompositeState arg) {
+//    private static RenderType.CompositeRenderType create(String string, int i, GuiPipeline renderPipeline, RenderType.CompositeState arg) {
 //        return create(string, i, false, false, renderPipeline, arg);
 //    }
 //
-//    private static RenderType.CompositeRenderType create(String string, int i, boolean bl, boolean bl2, RenderPipeline renderPipeline, RenderType.CompositeState arg) {
+//    private static RenderType.CompositeRenderType create(String string, int i, boolean bl, boolean bl2, GuiPipeline renderPipeline, RenderType.CompositeState arg) {
 //        return new RenderType.CompositeRenderType(string, i, bl, bl2, renderPipeline, arg);
 //    }
 }

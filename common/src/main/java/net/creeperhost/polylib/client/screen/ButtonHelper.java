@@ -35,7 +35,7 @@ public class ButtonHelper
         if (widget != null)
         {
             //We can't "remove" the button, so we just disable and hide it
-            widget.visible = false;
+            widget.setVisible(false);
             widget.active = false;
             return widget;
         }

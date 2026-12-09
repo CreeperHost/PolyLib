@@ -12,14 +12,17 @@ import net.minecraft.client.gui.components.debug.DebugScreenProfile;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.neoforge.client.event.RegisterDebugEntriesEvent;
+import net.neoforged.neoforge.client.event.AppendDebugScreenProfilesEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.resources.ResourceKey;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 
 /**
  * NeoForge bridge that wires {@link PolyDebugRegistry} into the vanilla
- * {@code DebugScreenEntries} system via {@link RegisterDebugEntriesEvent}.
+ * client registries and debug profile events.
  *
  * <p>Registered on the <strong>mod event bus</strong> from
  * {@link net.creeperhost.polylib.PolyLibClientNeoForge}.
@@ -39,12 +42,20 @@ public final class NeoForgeDebugBridge
      * Iterates every registered {@link PolyDebugEntryType} and registers an
      * adapter {@link DebugScreenEntry} for it.
      */
-    public static void onRegisterDebugEntries(RegisterDebugEntriesEvent event)
+    public static void onRegisterDebugEntries(RegisterEvent event)
+    {
+        event.register(ClientRegistries.DEBUG_SCREEN_ENTRY, helper -> {
+            for (PolyDebugEntryType type : PolyDebugRegistry.getAll()) {
+                helper.register(type.id(), buildEntry(type.entry()));
+            }
+        });
+    }
+
+    public static void onAppendDebugProfiles(AppendDebugScreenProfilesEvent event)
     {
         for (PolyDebugEntryType type : PolyDebugRegistry.getAll())
         {
-            DebugScreenEntry mcEntry = buildEntry(type.entry());
-            event.register(type.id(), mcEntry);
+            ResourceKey<DebugScreenEntry> key = ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY, type.id());
 
             // Map our boolean defaultEnabled to the correct DebugScreenEntryStatus:
             //   true  → IN_OVERLAY  (shows in the F3 panel by default)
@@ -53,10 +64,10 @@ public final class NeoForgeDebugBridge
                     type.defaultEnabled() ? DebugScreenEntryStatus.IN_OVERLAY : DebugScreenEntryStatus.NEVER;
 
             if (type.inDefaultProfile())
-                event.includeInProfile(type.id(), DebugScreenProfile.DEFAULT, profileStatus);
+                event.includeInProfile(key, DebugScreenProfile.DEFAULT, profileStatus);
 
             if (type.inPerformanceProfile())
-                event.includeInProfile(type.id(), DebugScreenProfile.PERFORMANCE, profileStatus);
+                event.includeInProfile(key, DebugScreenProfile.PERFORMANCE, profileStatus);
         }
     }
 
@@ -93,27 +104,7 @@ public final class NeoForgeDebugBridge
     /**
      * Adapts a MC {@link DebugScreenDisplayer} into a {@link PolyDebugDisplayer}.
      */
-    private static PolyDebugDisplayer wrapDisplayer(DebugScreenDisplayer mc)
-    {
-        return new PolyDebugDisplayer()
-        {
-            @Override
-            public void addLine(String text)
-            {
-                mc.addLine(text);
-            }
-
-            @Override
-            public void addPriorityLine(String text)
-            {
-                mc.addPriorityLine(text);
-            }
-
-            @Override
-            public void addToGroup(Identifier group, Collection<String> lines)
-            {
-                mc.addToGroup(group, lines);
-            }
-        };
+    private static PolyDebugDisplayer wrapDisplayer(DebugScreenDisplayer mc) {
+        return new net.creeperhost.polylib.debug.DebugDisplayAdapter(mc);
     }
 }

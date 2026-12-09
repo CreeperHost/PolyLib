@@ -30,7 +30,7 @@ public final class PolyRenderEvents
      * Fired after opaque blocks are rendered in the world.
      * <p>
      * NeoForge: {@code RenderLevelStageEvent.AfterOpaqueBlocks}<br>
-     * Fabric: {@code LevelRenderEvents.AFTER_OPAQUE_TERRAIN} (cast to {@code LevelRenderContext})
+     * Fabric: {@code LevelRenderEvents.AFTER_OPAQUE_TERRAIN}
      */
     public static final PolyEvent<RenderLevel> AFTER_OPAQUE_BLOCKS = PolyEvent.create(
             handlers -> poseStack -> handlers.forEach(h -> h.onRender(poseStack)));

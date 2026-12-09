@@ -10,7 +10,7 @@ import net.creeperhost.polylib.client.modulargui.lib.geometry.GuiParent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
@@ -382,7 +382,7 @@ public class GuiTextField extends GuiElement<GuiTextField> implements Background
     }
 
     public void setCursorPosition(int pos) {
-        cursorPos = Mth.clamp(pos, 0, getValue().length());
+        cursorPos = Math.clamp(pos, 0, getValue().length());
     }
 
     public void moveCursorToStart() {
@@ -431,7 +431,7 @@ public class GuiTextField extends GuiElement<GuiTextField> implements Background
     public void setHighlightPos(int newPos) {
         String value = getValue();
         int length = value.length();
-        highlightPos = Mth.clamp(newPos, 0, length);
+        highlightPos = Math.clamp(newPos, 0, length);
 
         if (displayPos > length) {
             displayPos = length;
@@ -450,7 +450,7 @@ public class GuiTextField extends GuiElement<GuiTextField> implements Background
             displayPos -= displayPos - highlightPos;
         }
 
-        displayPos = Mth.clamp(displayPos, 0, length);
+        displayPos = Math.clamp(displayPos, 0, length);
     }
 
     //=== Input Handling ===//
@@ -645,7 +645,7 @@ public class GuiTextField extends GuiElement<GuiTextField> implements Background
         if (highlightStart != textStart) {
             int l1 = (int) (drawX + font().width(displayText.substring(0, highlightStart)));
 //            render.pose().translate(0, 0, 0.035);
-            render.fill(RenderPipelines.GUI_TEXT_HIGHLIGHT, k1, drawY - 1, l1 - 1, drawY + 1 + 9, 0xFF0000FF);
+            render.fill(GuiPipeline.TEXT_HIGHLIGHT, k1, drawY - 1, l1 - 1, drawY + 1 + 9, 0xFF0000FF);
 //            render.pose().translate(0, 0, -0.035);
         }
 

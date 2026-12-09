@@ -16,7 +16,7 @@ import java.util.Optional;
  * Registration <strong>must</strong> happen before the debug screen is first
  * opened — typically in your mod's client initialiser or static init.
  * On NeoForge this registry is consumed by {@link net.creeperhost.polylib.debug.neoforge.NeoForgeDebugBridge}
- * during the {@code RegisterDebugEntriesEvent} (mod bus).
+ * during client registry registration on the mod event bus.
  * On Fabric it is consumed by the {@code FabricDebugEntriesMixin} injected
  * into {@code DebugScreenEntries}.
  *

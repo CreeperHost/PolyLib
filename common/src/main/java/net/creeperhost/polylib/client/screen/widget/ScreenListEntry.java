@@ -18,7 +18,7 @@ public class ScreenListEntry extends AbstractSelectionList.Entry
 
     //Do nothing, We don't want the default render
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a)
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered)
     {
 
     }

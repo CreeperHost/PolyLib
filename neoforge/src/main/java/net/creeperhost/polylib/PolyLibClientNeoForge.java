@@ -15,5 +15,6 @@ public class PolyLibClientNeoForge
     public static void init(IEventBus eventBus)
     {
         eventBus.addListener(NeoForgeDebugBridge::onRegisterDebugEntries);
+        eventBus.addListener(NeoForgeDebugBridge::onAppendDebugProfiles);
     }
 }

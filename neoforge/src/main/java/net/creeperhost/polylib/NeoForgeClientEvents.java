@@ -124,7 +124,7 @@ public class NeoForgeClientEvents
     @SubscribeEvent
     public static void onRenderGuiPre(net.neoforged.neoforge.client.event.RenderGuiEvent.Pre event)
     {
-        float pt = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+        float pt = event.getGuiGraphics().partialTicks();
         CancelContext ctx = new CancelContext();
         PolyGuiEvents.RENDER_GUI_PRE.invoker().onRenderGuiPre(
                 event.getGuiGraphics(), pt, ctx);
@@ -134,7 +134,7 @@ public class NeoForgeClientEvents
     @SubscribeEvent
     public static void onRenderGuiPost(net.neoforged.neoforge.client.event.RenderGuiEvent.Post event)
     {
-        float pt = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+        float pt = event.getGuiGraphics().partialTicks();
         PolyGuiEvents.RENDER_GUI_POST.invoker().onRenderGuiPost(
                 event.getGuiGraphics(), pt);
     }
@@ -142,7 +142,7 @@ public class NeoForgeClientEvents
     @SubscribeEvent
     public static void onRenderGuiLayerPre(RenderGuiLayerEvent.Pre event)
     {
-        float pt = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+        float pt = event.getGuiGraphics().partialTicks();
         CancelContext ctx = new CancelContext();
         PolyGuiEvents.RENDER_HUD_LAYER_PRE.invoker().onRenderHudLayerPre(
                 event.getGuiGraphics(), pt, event.getName(), ctx);
@@ -153,7 +153,7 @@ public class NeoForgeClientEvents
     @SubscribeEvent
     public static void onRenderGuiLayerPost(RenderGuiLayerEvent.Post event)
     {
-        float pt = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+        float pt = event.getGuiGraphics().partialTicks();
         PolyGuiEvents.RENDER_HUD_LAYER_POST.invoker().onRenderHudLayerPost(
                 event.getGuiGraphics(), pt, event.getName());
         PolyRenderEvents.GUI_OVERLAY_POST.invoker().onGuiOverlayPost(event.getName(), event.getGuiGraphics(), pt);
@@ -197,7 +197,7 @@ public class NeoForgeClientEvents
         if (event.getScreen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> containerScreen)
         {
             PolyGuiEvents.CONTAINER_SCREEN_RENDER_FG.invoker().onContainerScreenRenderFg(
-                    containerScreen, event.getGuiGraphics(), event.getMouseX(), event.getMouseY());
+                    containerScreen, event.getGuiGraphics(), event.getGuiGraphics().mouseX(), event.getGuiGraphics().mouseY());
         }
     }
 
@@ -369,14 +369,14 @@ public class NeoForgeClientEvents
     public static void onScreenRenderPre(ScreenEvent.Render.Pre event)
     {
         PolyScreenEvents.SCREEN_RENDER_PRE.invoker().onScreenRenderPre(
-                event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY(), event.getPartialTick());
+                event.getScreen(), event.getGuiGraphics(), event.getGuiGraphics().mouseX(), event.getGuiGraphics().mouseY(), event.getGuiGraphics().partialTicks());
     }
 
     @SubscribeEvent
     public static void onScreenRenderPost(ScreenEvent.Render.Post event)
     {
         PolyScreenEvents.SCREEN_RENDER_POST.invoker().onScreenRenderPost(
-                event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY(), event.getPartialTick());
+                event.getScreen(), event.getGuiGraphics(), event.getGuiGraphics().mouseX(), event.getGuiGraphics().mouseY(), event.getGuiGraphics().partialTicks());
     }
 
     @SubscribeEvent

@@ -9,7 +9,7 @@ public class SlotOutput extends Slot
 {
     public SlotOutput(Container container, int i, int j, int k)
     {
-        super(container, i, j, k);
+        super(container, i, j, k, Section.RESULT);
     }
 
     @Override
