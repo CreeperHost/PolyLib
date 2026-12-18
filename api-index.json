@@ -2,9 +2,9 @@
   "project": {
     "name": "PolyLib",
     "version": "2.0.17",
-    "minecraftVersion": "26.3",
-    "releaseTag": "26.3-2.0.17",
-    "generatedAt": "2026-10-13T10:59:08.459Z"
+    "minecraftVersion": "26.4",
+    "releaseTag": "26.4-2.0.17",
+    "generatedAt": "2026-12-18T13:22:49.391Z"
   },
   "packages": [
     {
@@ -233,7 +233,7 @@
       "loaders": [
         "common"
       ],
-      "classCount": 4
+      "classCount": 5
     },
     {
       "name": "net.creeperhost.polylib.debug.neoforge",
@@ -368,7 +368,7 @@
       "loaders": [
         "fabric"
       ],
-      "classCount": 20
+      "classCount": 19
     },
     {
       "name": "net.creeperhost.polylib.mulitblock",
@@ -1034,8 +1034,8 @@
           "name": "getUpdateTag",
           "visibility": "public",
           "returnType": "CompoundTag",
-          "parameters": "HolderLookup.Provider provider",
-          "signature": "public CompoundTag getUpdateTag(HolderLookup.Provider provider)",
+          "parameters": "HolderGetter.Provider provider",
+          "signature": "public CompoundTag getUpdateTag(HolderGetter.Provider provider)",
           "javadoc": ""
         },
         {
@@ -10502,8 +10502,8 @@
           "name": "rect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, Rectangle rectangle, int colour",
-          "signature": "public void rect(RenderPipeline type, Rectangle rectangle, int colour)",
+          "parameters": "GuiPipeline type, Rectangle rectangle, int colour",
+          "signature": "public void rect(GuiPipeline type, Rectangle rectangle, int colour)",
           "javadoc": "Fill rectangle with solid colour"
         },
         {
@@ -10518,8 +10518,8 @@
           "name": "rect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double x, double y, double width, double height, int colour",
-          "signature": "public void rect(RenderPipeline type, double x, double y, double width, double height, int colour)",
+          "parameters": "GuiPipeline type, double x, double y, double width, double height, int colour",
+          "signature": "public void rect(GuiPipeline type, double x, double y, double width, double height, int colour)",
           "javadoc": "Fill rectangle with solid colour"
         },
         {
@@ -10534,8 +10534,8 @@
           "name": "fill",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int colour",
-          "signature": "public void fill(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int colour)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int colour",
+          "signature": "public void fill(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int colour)",
           "javadoc": "Fill area with solid colour"
         },
         {
@@ -10550,8 +10550,8 @@
           "name": "gradientFillV",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int topColour, int bottomColour",
-          "signature": "public void gradientFillV(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int topColour, int bottomColour)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int topColour, int bottomColour",
+          "signature": "public void gradientFillV(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int topColour, int bottomColour)",
           "javadoc": ""
         },
         {
@@ -10566,8 +10566,8 @@
           "name": "gradientFillH",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int leftColour, int rightColour",
-          "signature": "public void gradientFillH(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int leftColour, int rightColour)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int leftColour, int rightColour",
+          "signature": "public void gradientFillH(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int leftColour, int rightColour)",
           "javadoc": ""
         },
         {
@@ -10590,16 +10590,16 @@
           "name": "borderRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, Rectangle rectangle, double borderWidth, int fillColour, int borderColour",
-          "signature": "public void borderRect(RenderPipeline type, Rectangle rectangle, double borderWidth, int fillColour, int borderColour)",
+          "parameters": "GuiPipeline type, Rectangle rectangle, double borderWidth, int fillColour, int borderColour",
+          "signature": "public void borderRect(GuiPipeline type, Rectangle rectangle, double borderWidth, int fillColour, int borderColour)",
           "javadoc": "Draw a bordered rectangle of specified with specified border width, border colour and fill colour."
         },
         {
           "name": "borderRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double x, double y, double width, double height, double borderWidth, int fillColour, int borderColour",
-          "signature": "public void borderRect(RenderPipeline type, double x, double y, double width, double height, double borderWidth, int fillColour, int borderColour)",
+          "parameters": "GuiPipeline type, double x, double y, double width, double height, double borderWidth, int fillColour, int borderColour",
+          "signature": "public void borderRect(GuiPipeline type, double x, double y, double width, double height, double borderWidth, int fillColour, int borderColour)",
           "javadoc": "Draw a bordered rectangle of specified with specified border width, border colour and fill colour."
         },
         {
@@ -10614,8 +10614,8 @@
           "name": "borderFill",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int fillColour, int borderColour",
-          "signature": "public void borderFill(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int fillColour, int borderColour)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int fillColour, int borderColour",
+          "signature": "public void borderFill(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int fillColour, int borderColour)",
           "javadoc": "Draw a border of specified with, fill internal area with solid colour."
         },
         {
@@ -10654,8 +10654,8 @@
           "name": "shadedRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double x, double y, double width, double height, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour",
-          "signature": "public void shadedRect(RenderPipeline type, double x, double y, double width, double height, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour)",
+          "parameters": "GuiPipeline type, double x, double y, double width, double height, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour",
+          "signature": "public void shadedRect(GuiPipeline type, double x, double y, double width, double height, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour)",
           "javadoc": "Can be used to create the illusion of an inset / outset rectangle. This is identical to the way inventory slots are rendered except in code rather than via a texture. Example Usage: render.shadedFill(0, 0, 18, 18, 1, 0xFF373737, 0xFFffffff, 0xFF8b8b8b, 0xFF8b8b8b); //Renders a vanilla style inventory slot This can also be used to render things like buttons that appear to actually \"push in\" when you press them."
         },
         {
@@ -10678,16 +10678,16 @@
           "name": "shadedFill",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour",
-          "signature": "public void shadedFill(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour",
+          "signature": "public void shadedFill(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour)",
           "javadoc": "Can be used to create the illusion of an inset / outset area. This is identical to the way inventory slots are rendered except in code rather than via a texture. Example Usage: render.shadedFill(0, 0, 18, 18, 1, 0xFF373737, 0xFFffffff, 0xFF8b8b8b, 0xFF8b8b8b); //Renders a vanilla style inventory slot This can also be used to render things like buttons that appear to actually \"push in\" when you press them."
         },
         {
           "name": "shadedFillInternal",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour",
-          "signature": "public void shadedFillInternal(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour",
+          "signature": "public void shadedFillInternal(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, double borderWidth, int topLeftColour, int bottomRightColour, int cornerMixColour, int fillColour)",
           "javadoc": ""
         },
         {
@@ -10718,232 +10718,232 @@
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, Rectangle rectangle, TextureAtlasSprite sprite",
-          "signature": "public void spriteRect(RenderPipeline type, Rectangle rectangle, TextureAtlasSprite sprite)",
+          "parameters": "GuiPipeline type, Rectangle rectangle, TextureAtlasSprite sprite",
+          "signature": "public void spriteRect(GuiPipeline type, Rectangle rectangle, TextureAtlasSprite sprite)",
           "javadoc": "Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area."
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, int argb",
-          "signature": "public void spriteRect(RenderPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, int argb)",
+          "parameters": "GuiPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, int argb",
+          "signature": "public void spriteRect(GuiPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, int argb)",
           "javadoc": "Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area."
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
-          "signature": "public void spriteRect(RenderPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
+          "signature": "public void spriteRect(GuiPipeline type, Rectangle rectangle, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
           "javadoc": "Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area."
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite",
-          "signature": "public void spriteRect(RenderPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite)",
+          "parameters": "GuiPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite",
+          "signature": "public void spriteRect(GuiPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite)",
           "javadoc": "Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area."
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, int argb",
-          "signature": "public void spriteRect(RenderPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, int argb)",
+          "parameters": "GuiPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, int argb",
+          "signature": "public void spriteRect(GuiPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, int argb)",
           "javadoc": "Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area."
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
-          "signature": "public void spriteRect(RenderPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
+          "signature": "public void spriteRect(GuiPipeline type, double x, double y, double width, double height, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
           "javadoc": "Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area."
         },
         {
           "name": "sprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite",
-          "signature": "public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite",
+          "signature": "public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite)",
           "javadoc": "Draws a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area."
         },
         {
           "name": "sprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb",
-          "signature": "public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb",
+          "signature": "public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb)",
           "javadoc": "Draws a TextureAtlasSprite using the given render type, a Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area."
         },
         {
           "name": "sprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
-          "signature": "public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
+          "signature": "public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
           "javadoc": "Draws a TextureAtlasSprite using the given render type, a Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area."
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite",
-          "signature": "public void spriteRect(RenderPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite)",
+          "parameters": "GuiPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite",
+          "signature": "public void spriteRect(GuiPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite)",
           "javadoc": ""
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, int argb",
-          "signature": "public void spriteRect(RenderPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, int argb)",
+          "parameters": "GuiPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, int argb",
+          "signature": "public void spriteRect(GuiPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, int argb)",
           "javadoc": ""
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
-          "signature": "public void spriteRect(RenderPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
+          "signature": "public void spriteRect(GuiPipeline type, Rectangle rectangle, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
           "javadoc": ""
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite",
-          "signature": "public void spriteRect(RenderPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite)",
+          "parameters": "GuiPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite",
+          "signature": "public void spriteRect(GuiPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite)",
           "javadoc": ""
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, int argb",
-          "signature": "public void spriteRect(RenderPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, int argb)",
+          "parameters": "GuiPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, int argb",
+          "signature": "public void spriteRect(GuiPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, int argb)",
           "javadoc": ""
         },
         {
           "name": "spriteRect",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
-          "signature": "public void spriteRect(RenderPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
+          "signature": "public void spriteRect(GuiPipeline type, double x, double y, double width, double height, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
           "javadoc": ""
         },
         {
           "name": "sprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite",
-          "signature": "public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite",
+          "signature": "public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite)",
           "javadoc": ""
         },
         {
           "name": "sprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int argb",
-          "signature": "public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int argb)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int argb",
+          "signature": "public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int argb)",
           "javadoc": ""
         },
         {
           "name": "sprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
-          "signature": "public void sprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
+          "signature": "public void sprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
           "javadoc": ""
         },
         {
           "name": "partialSprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int texXMin, int texYMin, int texXMax, int texYMax, int argb",
-          "signature": "public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int texXMin, int texYMin, int texXMax, int texYMax, int argb)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int texXMin, int texYMin, int texXMax, int texYMax, int argb",
+          "signature": "public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, int texXMin, int texYMin, int texXMax, int texYMax, int argb)",
           "javadoc": ""
         },
         {
           "name": "partialSprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb",
-          "signature": "public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb",
+          "signature": "public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb)",
           "javadoc": ""
         },
         {
           "name": "partialSprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float left, float top, float right, float bottom, float red, float green, float blue, float alpha",
-          "signature": "public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float left, float top, float right, float bottom, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float left, float top, float right, float bottom, float red, float green, float blue, float alpha",
+          "signature": "public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, int rotation, TextureAtlasSprite sprite, float left, float top, float right, float bottom, float red, float green, float blue, float alpha)",
           "javadoc": ""
         },
         {
           "name": "partialSpriteTex",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, int argb",
-          "signature": "public void partialSpriteTex(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, int argb)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, int argb",
+          "signature": "public void partialSpriteTex(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, int argb)",
           "javadoc": "Draws a subsection of a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area.\n\nThis is similar to `double, double, double, double, TextureAtlasSprite, float, float, float, float, int)` Except the input uv values are in texture coordinates. So to draw a full 16x16 sprite with this you would supply 0, 0, 16, 16"
         },
         {
           "name": "partialSpriteTex",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, float red, float green, float blue, float alpha",
-          "signature": "public void partialSpriteTex(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, float red, float green, float blue, float alpha",
+          "signature": "public void partialSpriteTex(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, double texXMin, double texYMin, double texXMax, double texYMax, float red, float green, float blue, float alpha)",
           "javadoc": "Draws a subsection of a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area.\n\nThis is similar to `double, double, double, double, TextureAtlasSprite, float, float, float, float, int)` Except the input uv values are in texture coordinates. So to draw a full 16x16 sprite with this you would supply 0, 0, 16, 16"
         },
         {
           "name": "partialSprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb",
-          "signature": "public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb",
+          "signature": "public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, int argb)",
           "javadoc": "Draws a subsection of a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area. Valid input u/v value range is 0 to 1 [0, 0, 1, 1 would render the full sprite]"
         },
         {
           "name": "partialSprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, float red, float green, float blue, float alpha",
-          "signature": "public void partialSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, float red, float green, float blue, float alpha",
+          "signature": "public void partialSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float uMin, float vMin, float uMax, float vMax, float red, float green, float blue, float alpha)",
           "javadoc": "Draws a subsection of a TextureAtlasSprite using the given render type, Vertex format should be POSITION_COLOR_TEX Texture will be resized / reshaped as appropriate to fit the defined area. Valid input u/v value range is 0 to 1 [0, 0, 1, 1 would render the full sprite]"
         },
         {
           "name": "tileSprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb",
-          "signature": "public void tileSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb",
+          "signature": "public void tileSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int argb)",
           "javadoc": "Draw a sprite tiled to fit the specified area. Sprite is drawn from the top-left so sprite will be tiled right and down."
         },
         {
           "name": "tileSprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, int argb",
-          "signature": "public void tileSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, int argb)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, int argb",
+          "signature": "public void tileSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, int argb)",
           "javadoc": "Draw a sprite tiled to fit the specified area. Sprite is drawn from the top-left so sprite will be tiled right and down."
         },
         {
           "name": "tileSprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
-          "signature": "public void tileSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha",
+          "signature": "public void tileSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, float red, float green, float blue, float alpha)",
           "javadoc": "Draw a sprite tiled to fit the specified area. Sprite is drawn from the top-left so sprite will be tiled right and down."
         },
         {
           "name": "tileSprite",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, float red, float green, float blue, float alpha",
-          "signature": "public void tileSprite(RenderPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, float red, float green, float blue, float alpha)",
+          "parameters": "GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, float red, float green, float blue, float alpha",
+          "signature": "public void tileSprite(GuiPipeline type, double xMin, double yMin, double xMax, double yMax, TextureAtlasSprite sprite, int textureWidth, int textureHeight, float red, float green, float blue, float alpha)",
           "javadoc": "Draw a sprite tiled to fit the specified area. Sprite is drawn from the top-left so sprite will be tiled right and down."
         },
         {
@@ -11597,17 +11597,17 @@
         {
           "name": "guiSolidPipe",
           "visibility": "public",
-          "returnType": "RenderPipeline",
+          "returnType": "GuiPipeline",
           "parameters": "",
-          "signature": "public RenderPipeline guiSolidPipe()",
+          "signature": "public GuiPipeline guiSolidPipe()",
           "javadoc": ""
         },
         {
           "name": "guiTexPipe",
           "visibility": "public",
-          "returnType": "RenderPipeline",
+          "returnType": "GuiPipeline",
           "parameters": "",
-          "signature": "public RenderPipeline guiTexPipe()",
+          "signature": "public GuiPipeline guiTexPipe()",
           "javadoc": ""
         },
         {
@@ -12326,7 +12326,7 @@
       "kind": "class",
       "sourcePath": "common/src/main/java/net/creeperhost/polylib/client/modulargui/ModularGuiContainer.java",
       "summary": "Container screen implementation for `ModularGui`.",
-      "methodCount": 33,
+      "methodCount": 38,
       "fieldCount": 1,
       "methods": [
         {
@@ -12378,6 +12378,54 @@
           "javadoc": ""
         },
         {
+          "name": "updateSlotWidgets",
+          "visibility": "protected",
+          "returnType": "void",
+          "parameters": "",
+          "signature": "protected void updateSlotWidgets()",
+          "javadoc": ""
+        },
+        {
+          "name": "getX",
+          "visibility": "public",
+          "returnType": "int",
+          "parameters": "",
+          "signature": "public int getX()",
+          "javadoc": ""
+        },
+        {
+          "name": "getY",
+          "visibility": "public",
+          "returnType": "int",
+          "parameters": "",
+          "signature": "public int getY()",
+          "javadoc": ""
+        },
+        {
+          "name": "isMouseOver",
+          "visibility": "public",
+          "returnType": "boolean",
+          "parameters": "double mouseX, double mouseY",
+          "signature": "public boolean isMouseOver(double mouseX, double mouseY)",
+          "javadoc": ""
+        },
+        {
+          "name": "extractWidgetRenderState",
+          "visibility": "protected",
+          "returnType": "void",
+          "parameters": "GuiGraphicsExtractor graphics",
+          "signature": "protected void extractWidgetRenderState(GuiGraphicsExtractor graphics)",
+          "javadoc": ""
+        },
+        {
+          "name": "extractTooltipForNextRenderPass",
+          "visibility": "protected",
+          "returnType": "void",
+          "parameters": "GuiGraphicsExtractor graphics",
+          "signature": "protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics)",
+          "javadoc": ""
+        },
+        {
           "name": "resize",
           "visibility": "public",
           "returnType": "void",
@@ -12389,16 +12437,16 @@
           "name": "extractRenderState",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks",
-          "signature": "public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)",
+          "parameters": "@NotNull GuiGraphicsExtractor graphics",
+          "signature": "public void extractRenderState(@NotNull GuiGraphicsExtractor graphics)",
           "javadoc": ""
         },
         {
           "name": "extractBackground",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "GuiGraphicsExtractor guiGraphics, int i, int j, float f",
-          "signature": "public void extractBackground(GuiGraphicsExtractor guiGraphics, int i, int j, float f)",
+          "parameters": "GuiGraphicsExtractor guiGraphics",
+          "signature": "public void extractBackground(GuiGraphicsExtractor guiGraphics)",
           "javadoc": ""
         },
         {
@@ -12514,19 +12562,11 @@
           "javadoc": ""
         },
         {
-          "name": "extractSlot",
-          "visibility": "protected",
-          "returnType": "void",
-          "parameters": "GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY",
-          "signature": "protected void extractSlot(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY)",
-          "javadoc": ""
-        },
-        {
           "name": "extractSlots",
           "visibility": "protected",
           "returnType": "void",
-          "parameters": "GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY",
-          "signature": "protected void extractSlots(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY)",
+          "parameters": "GuiGraphicsExtractor guiGraphics",
+          "signature": "protected void extractSlots(GuiGraphicsExtractor guiGraphics)",
           "javadoc": ""
         },
         {
@@ -12549,16 +12589,16 @@
           "name": "extractLabels",
           "visibility": "protected",
           "returnType": "void",
-          "parameters": "GuiGraphicsExtractor guiGraphics, int i, int j",
-          "signature": "protected void extractLabels(GuiGraphicsExtractor guiGraphics, int i, int j)",
+          "parameters": "GuiGraphicsExtractor guiGraphics",
+          "signature": "protected void extractLabels(GuiGraphicsExtractor guiGraphics)",
           "javadoc": ""
         },
         {
           "name": "extractCarriedItem",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "GuiGraphicsExtractor graphics, int mouseX, int mouseY",
-          "signature": "public void extractCarriedItem(GuiGraphicsExtractor graphics, int mouseX, int mouseY)",
+          "parameters": "GuiGraphicsExtractor graphics",
+          "signature": "public void extractCarriedItem(GuiGraphicsExtractor graphics)",
           "javadoc": ""
         },
         {
@@ -12573,8 +12613,8 @@
           "name": "slotClicked",
           "visibility": "protected",
           "returnType": "void",
-          "parameters": "Slot slot, int i, int j, ContainerInput clickType",
-          "signature": "protected void slotClicked(Slot slot, int i, int j, ContainerInput clickType)",
+          "parameters": "SlotWidget widget, int i, int j, ContainerInput clickType",
+          "signature": "protected void slotClicked(SlotWidget widget, int i, int j, ContainerInput clickType)",
           "javadoc": ""
         },
         {
@@ -12799,16 +12839,16 @@
           "name": "extractRenderState",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks",
-          "signature": "public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)",
+          "parameters": "@NotNull GuiGraphicsExtractor graphics",
+          "signature": "public void extractRenderState(@NotNull GuiGraphicsExtractor graphics)",
           "javadoc": ""
         },
         {
           "name": "extractBackground",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "GuiGraphicsExtractor guiGraphics, int i, int j, float f",
-          "signature": "public void extractBackground(GuiGraphicsExtractor guiGraphics, int i, int j, float f)",
+          "parameters": "GuiGraphicsExtractor guiGraphics",
+          "signature": "public void extractBackground(GuiGraphicsExtractor guiGraphics)",
           "javadoc": ""
         },
         {
@@ -13521,8 +13561,8 @@
           "name": "extractContent",
           "visibility": "public",
           "returnType": "void",
-          "parameters": "GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a",
-          "signature": "public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a)",
+          "parameters": "GuiGraphicsExtractor graphics, boolean hovered",
+          "signature": "public void extractContent(GuiGraphicsExtractor graphics, boolean hovered)",
           "javadoc": ""
         },
         {
@@ -16091,38 +16131,22 @@
       "fields": []
     },
     {
-      "name": "NeoForgeDebugBridge",
-      "qualifiedName": "net.creeperhost.polylib.debug.neoforge.NeoForgeDebugBridge",
-      "packageName": "net.creeperhost.polylib.debug.neoforge",
-      "loader": "neoforge",
+      "name": "DebugDisplayAdapter",
+      "qualifiedName": "net.creeperhost.polylib.debug.DebugDisplayAdapter",
+      "packageName": "net.creeperhost.polylib.debug",
+      "loader": "common",
       "kind": "class",
-      "sourcePath": "neoforge/src/main/java/net/creeperhost/polylib/debug/neoforge/NeoForgeDebugBridge.java",
-      "summary": "NeoForge bridge that wires `PolyDebugRegistry` into the vanilla `DebugScreenEntries` system via `RegisterDebugEntriesEvent`.\n\nRegistered on the mod event bus from `net.creeperhost.polylib.PolyLibClientNeoForge`.\n\nEach `PolyDebugEntryType` is adapted to a `DebugScreenEntry` that delegates `isAllowed()` and `display()` back to the `PolyDebugEntry` implementation. Toggle state and persistence are handled entirely by vanilla's `DebugOptions` / `options.txt` mechanism — no extra storage is needed.",
-      "methodCount": 6,
+      "sourcePath": "common/src/main/java/net/creeperhost/polylib/debug/DebugDisplayAdapter.java",
+      "summary": "Adapts PolyLib's named debug groups to vanilla's group objects.",
+      "methodCount": 4,
       "fieldCount": 0,
       "methods": [
         {
-          "name": "onRegisterDebugEntries",
+          "name": "DebugDisplayAdapter",
           "visibility": "public",
-          "returnType": "void",
-          "parameters": "RegisterDebugEntriesEvent event",
-          "signature": "public void onRegisterDebugEntries(RegisterDebugEntriesEvent event)",
-          "javadoc": "Fired once during mod startup on the mod event bus. Iterates every registered `PolyDebugEntryType` and registers an adapter `DebugScreenEntry` for it."
-        },
-        {
-          "name": "isAllowed",
-          "visibility": "public",
-          "returnType": "boolean",
-          "parameters": "boolean reducedDebugInfo",
-          "signature": "public boolean isAllowed(boolean reducedDebugInfo)",
-          "javadoc": ""
-        },
-        {
-          "name": "display",
-          "visibility": "public",
-          "returnType": "void",
-          "parameters": "DebugScreenDisplayer mcDisplayer, @Nullable Level level, @Nullable LevelChunk clientChunk, @Nullable LevelChunk serverChunk",
-          "signature": "public void display(DebugScreenDisplayer mcDisplayer, @Nullable Level level, @Nullable LevelChunk clientChunk, @Nullable LevelChunk serverChunk)",
+          "returnType": "",
+          "parameters": "DebugScreenDisplayer displayer",
+          "signature": "public DebugDisplayAdapter(DebugScreenDisplayer displayer)",
           "javadoc": ""
         },
         {
@@ -16147,6 +16171,52 @@
           "returnType": "void",
           "parameters": "Identifier group, Collection<String> lines",
           "signature": "public void addToGroup(Identifier group, Collection<String> lines)",
+          "javadoc": ""
+        }
+      ],
+      "fields": []
+    },
+    {
+      "name": "NeoForgeDebugBridge",
+      "qualifiedName": "net.creeperhost.polylib.debug.neoforge.NeoForgeDebugBridge",
+      "packageName": "net.creeperhost.polylib.debug.neoforge",
+      "loader": "neoforge",
+      "kind": "class",
+      "sourcePath": "neoforge/src/main/java/net/creeperhost/polylib/debug/neoforge/NeoForgeDebugBridge.java",
+      "summary": "NeoForge bridge that wires `PolyDebugRegistry` into the vanilla client registries and debug profile events.\n\nRegistered on the mod event bus from `net.creeperhost.polylib.PolyLibClientNeoForge`.\n\nEach `PolyDebugEntryType` is adapted to a `DebugScreenEntry` that delegates `isAllowed()` and `display()` back to the `PolyDebugEntry` implementation. Toggle state and persistence are handled entirely by vanilla's `DebugOptions` / `options.txt` mechanism — no extra storage is needed.",
+      "methodCount": 4,
+      "fieldCount": 0,
+      "methods": [
+        {
+          "name": "onRegisterDebugEntries",
+          "visibility": "public",
+          "returnType": "void",
+          "parameters": "RegisterEvent event",
+          "signature": "public void onRegisterDebugEntries(RegisterEvent event)",
+          "javadoc": "Fired once during mod startup on the mod event bus. Iterates every registered `PolyDebugEntryType` and registers an adapter `DebugScreenEntry` for it."
+        },
+        {
+          "name": "onAppendDebugProfiles",
+          "visibility": "public",
+          "returnType": "void",
+          "parameters": "AppendDebugScreenProfilesEvent event",
+          "signature": "public void onAppendDebugProfiles(AppendDebugScreenProfilesEvent event)",
+          "javadoc": ""
+        },
+        {
+          "name": "isAllowed",
+          "visibility": "public",
+          "returnType": "boolean",
+          "parameters": "boolean reducedDebugInfo",
+          "signature": "public boolean isAllowed(boolean reducedDebugInfo)",
+          "javadoc": ""
+        },
+        {
+          "name": "display",
+          "visibility": "public",
+          "returnType": "void",
+          "parameters": "DebugScreenDisplayer mcDisplayer, @Nullable Level level, @Nullable LevelChunk clientChunk, @Nullable LevelChunk serverChunk",
+          "signature": "public void display(DebugScreenDisplayer mcDisplayer, @Nullable Level level, @Nullable LevelChunk clientChunk, @Nullable LevelChunk serverChunk)",
           "javadoc": ""
         }
       ],
@@ -16255,7 +16325,7 @@
       "loader": "common",
       "kind": "class",
       "sourcePath": "common/src/main/java/net/creeperhost/polylib/debug/PolyDebugRegistry.java",
-      "summary": "Registry for `PolyDebugEntryType` tokens.\n\nRegistration must happen before the debug screen is first opened — typically in your mod's client initialiser or static init. On NeoForge this registry is consumed by `net.creeperhost.polylib.debug.neoforge.NeoForgeDebugBridge` during the `RegisterDebugEntriesEvent` (mod bus). On Fabric it is consumed by the `FabricDebugEntriesMixin` injected into `DebugScreenEntries`. Minimal usage example `// In your mod client init: public static final PolyDebugEntryType MY_ENTRY = PolyDebugRegistry.register( Identifier.fromNamespaceAndPath(\"mymod\", \"my_info\"), displayer -> displayer.addLine(\"MyMod: \" + getSomeValue()), true, // ON by default true, // included in the Default profile false, // not in the Performance profile \"debug.mymod.my_info\", // i18n key \"My Info\" // English fallback for datagen ); `",
+      "summary": "Registry for `PolyDebugEntryType` tokens.\n\nRegistration must happen before the debug screen is first opened — typically in your mod's client initialiser or static init. On NeoForge this registry is consumed by `net.creeperhost.polylib.debug.neoforge.NeoForgeDebugBridge` during client registry registration on the mod event bus. On Fabric it is consumed by the `FabricDebugEntriesMixin` injected into `DebugScreenEntries`. Minimal usage example `// In your mod client init: public static final PolyDebugEntryType MY_ENTRY = PolyDebugRegistry.register( Identifier.fromNamespaceAndPath(\"mymod\", \"my_info\"), displayer -> displayer.addLine(\"MyMod: \" + getSomeValue()), true, // ON by default true, // included in the Default profile false, // not in the Performance profile \"debug.mymod.my_info\", // i18n key \"My Info\" // English fallback for datagen ); `",
       "methodCount": 6,
       "fieldCount": 0,
       "methods": [
@@ -16966,7 +17036,7 @@
         {
           "name": "AFTER_OPAQUE_BLOCKS",
           "type": "PolyEvent<RenderLevel>",
-          "javadoc": "Fired after opaque blocks are rendered in the world.\n\nNeoForge: `RenderLevelStageEvent.AfterOpaqueBlocks`\n\nFabric: `LevelRenderEvents.AFTER_OPAQUE_TERRAIN` (cast to `LevelRenderContext`)"
+          "javadoc": "Fired after opaque blocks are rendered in the world.\n\nNeoForge: `RenderLevelStageEvent.AfterOpaqueBlocks`\n\nFabric: `LevelRenderEvents.AFTER_OPAQUE_TERRAIN`"
         },
         {
           "name": "RENDER_GUI_PRE",
@@ -21657,19 +21727,6 @@
       "fields": []
     },
     {
-      "name": "EntryMapAccessor",
-      "qualifiedName": "net.creeperhost.polylib.mixin.client.EntryMapAccessor",
-      "packageName": "net.creeperhost.polylib.mixin.client",
-      "loader": "fabric",
-      "kind": "interface",
-      "sourcePath": "fabric/src/main/java/net/creeperhost/polylib/mixin/client/EntryMapAccessor.java",
-      "summary": "Mixin accessor that exposes the private-static `ENTRIES_BY_ID` field of `DebugScreenEntries` so that `FabricDebugEntriesMixin` can insert PolyLib debug entries after vanilla's static initialiser runs.\n\nMutable access is intentional: we need to `Map#put` into the live map, not a copy. The field is a `HashMap` (confirmed via bytecode) that is later read (but not replaced) by `allEntries()` and `getEntry()`.",
-      "methodCount": 0,
-      "fieldCount": 0,
-      "methods": [],
-      "fields": []
-    },
-    {
       "name": "FabricChatComponentMixin",
       "qualifiedName": "net.creeperhost.polylib.mixin.client.FabricChatComponentMixin",
       "packageName": "net.creeperhost.polylib.mixin.client",
@@ -21702,8 +21759,8 @@
       "loader": "fabric",
       "kind": "class",
       "sourcePath": "fabric/src/main/java/net/creeperhost/polylib/mixin/client/FabricDebugEntriesMixin.java",
-      "summary": "Fabric bridge for `PolyDebugRegistry`.\n\nInjects at the tail of `DebugScreenEntries`'s static initialiser so that all entries registered via `PolyDebugRegistry` are appended to the vanilla `ENTRIES_BY_ID` map before the first F3 screen render.\n\nBecause `register(Identifier, DebugScreenEntry)` is private-static, we obtain the `ENTRIES_BY_ID` field via the `EntryMapAccessor` interface and call `Map#put` directly. This matches exactly what the private method does (see bytecode: `ENTRIES_BY_ID.put(id, entry); return id;`).",
-      "methodCount": 5,
+      "summary": "Registers PolyLib debug entries while vanilla bootstraps the client registry.",
+      "methodCount": 2,
       "fieldCount": 0,
       "methods": [
         {
@@ -21720,30 +21777,6 @@
           "returnType": "void",
           "parameters": "DebugScreenDisplayer mcDisplayer, @Nullable Level level, @Nullable LevelChunk clientChunk, @Nullable LevelChunk serverChunk",
           "signature": "public void display(DebugScreenDisplayer mcDisplayer, @Nullable Level level, @Nullable LevelChunk clientChunk, @Nullable LevelChunk serverChunk)",
-          "javadoc": ""
-        },
-        {
-          "name": "addLine",
-          "visibility": "public",
-          "returnType": "void",
-          "parameters": "String text",
-          "signature": "public void addLine(String text)",
-          "javadoc": ""
-        },
-        {
-          "name": "addPriorityLine",
-          "visibility": "public",
-          "returnType": "void",
-          "parameters": "String text",
-          "signature": "public void addPriorityLine(String text)",
-          "javadoc": ""
-        },
-        {
-          "name": "addToGroup",
-          "visibility": "public",
-          "returnType": "void",
-          "parameters": "Identifier group, Collection<String> lines",
-          "signature": "public void addToGroup(Identifier group, Collection<String> lines)",
           "javadoc": ""
         }
       ],
@@ -21873,7 +21906,7 @@
       "loader": "fabric",
       "kind": "class",
       "sourcePath": "fabric/src/main/java/net/creeperhost/polylib/mixin/client/MixinItemInHandRendererArmFabric.java",
-      "summary": "Fabric bridge for `PolyEntityRenderEvents#RENDER_ARM`. Injects at the head of `FirstPersonHandsAndItemsRenderer#renderPlayerArm` (private method).",
+      "summary": "Fabric bridge for `PolyEntityRenderEvents#RENDER_ARM`. Injects at the head of `FirstPersonHandsAndItemsRenderer#submitPlayerArm`.",
       "methodCount": 0,
       "fieldCount": 0,
       "methods": [],
@@ -21951,6 +21984,19 @@
       "loader": "fabric",
       "kind": "class",
       "sourcePath": "fabric/src/main/java/net/creeperhost/polylib/mixin/client/MixinToastAddFabric.java",
+      "summary": "",
+      "methodCount": 0,
+      "fieldCount": 0,
+      "methods": [],
+      "fields": []
+    },
+    {
+      "name": "CommandExecuteMixin",
+      "qualifiedName": "net.creeperhost.polylib.mixin.CommandExecuteMixin",
+      "packageName": "net.creeperhost.polylib.mixin",
+      "loader": "common",
+      "kind": "class",
+      "sourcePath": "common/src/main/java/net/creeperhost/polylib/mixin/CommandExecuteMixin.java",
       "summary": "",
       "methodCount": 0,
       "fieldCount": 0,
@@ -22147,19 +22193,6 @@
       "kind": "class",
       "sourcePath": "fabric/src/main/java/net/creeperhost/polylib/mixin/FabricClientBlockBreakCanceledMixin.java",
       "summary": "Fabric bridge for `PolyClientInteractionEvents#CLIENT_BLOCK_BREAK_CANCELED`. (`ClientPlayerBlockBreakEvents.CANCELED` does not exist in Fabric API 0.146.1+26.1.2.)",
-      "methodCount": 0,
-      "fieldCount": 0,
-      "methods": [],
-      "fields": []
-    },
-    {
-      "name": "FabricCommandExecuteMixin",
-      "qualifiedName": "net.creeperhost.polylib.mixin.FabricCommandExecuteMixin",
-      "packageName": "net.creeperhost.polylib.mixin",
-      "loader": "fabric",
-      "kind": "class",
-      "sourcePath": "fabric/src/main/java/net/creeperhost/polylib/mixin/FabricCommandExecuteMixin.java",
-      "summary": "Fabric bridge for `PolyChatEvents#COMMAND_EXECUTE`. Fires at the start of every prefixed command execution (player or command-block commands). Cancel to prevent execution.\n\nNote: modifying `command[0]` has no effect on Fabric because the string has already been parsed by the time the inject fires. Use NeoForge for command redirection.",
       "methodCount": 0,
       "fieldCount": 0,
       "methods": [],
@@ -25154,7 +25187,7 @@
       "loader": "neoforge",
       "kind": "class",
       "sourcePath": "neoforge/src/main/java/net/creeperhost/polylib/neoforge/registry/NeoPolyScreens.java",
-      "summary": "Hooks `PolyScreens` into NeoForge's `RegisterMenuScreensEvent`.\n\nCall `#registerToBus(IEventBus)` from your mod constructor (client dist only): `if (FMLLoader.getDist().isClient()) { NeoPolyScreens.registerToBus(bus); ` }",
+      "summary": "Hooks `PolyScreens` into NeoForge's client registry events.\n\nCall `#registerToBus(IEventBus)` from your mod constructor (client dist only): `if (FMLLoader.getDist().isClient()) { NeoPolyScreens.registerToBus(bus); ` }",
       "methodCount": 1,
       "fieldCount": 0,
       "methods": [
@@ -25652,7 +25685,7 @@
       "kind": "class",
       "sourcePath": "neoforge/src/main/java/net/creeperhost/polylib/NeoForgeEvents.java",
       "summary": "NeoForge server-side game-bus event handlers for PolyLib lifecycle hooks.",
-      "methodCount": 160,
+      "methodCount": 159,
       "fieldCount": 0,
       "methods": [
         {
@@ -26533,14 +26566,6 @@
           "returnType": "void",
           "parameters": "PlayerEvent.ItemSmeltedEvent event",
           "signature": "public void onItemSmelted(PlayerEvent.ItemSmeltedEvent event)",
-          "javadoc": ""
-        },
-        {
-          "name": "onCommandEvent",
-          "visibility": "public",
-          "returnType": "void",
-          "parameters": "CommandEvent event",
-          "signature": "public void onCommandEvent(CommandEvent event)",
           "javadoc": ""
         },
         {
@@ -29046,7 +29071,7 @@
       "loader": "common",
       "kind": "class",
       "sourcePath": "common/src/main/java/net/creeperhost/polylib/registry/PolyScreens.java",
-      "summary": "Cross-platform screen registration queue.\n\nCall `#register` from client-only init code (e.g. inside an `isClient()` guard). Platform entry points flush the queue at the appropriate time:\n\nNeoForge — call `NeoPolyScreens.registerToBus(bus)` from your mod constructor; the flush happens during `RegisterMenuScreensEvent`. Fabric — call `#flush` from your `ClientModInitializer.onInitializeClient()`.",
+      "summary": "Cross-platform screen registration queue.\n\nCall `#register` from client-only init code (e.g. inside an `isClient()` guard). Platform entry points flush the queue at the appropriate time:\n\nNeoForge — call `NeoPolyScreens.registerToBus(bus)` from your mod constructor; the flush happens during `RegisterEvent` for the menu-screen client registry. Fabric — call `#flush` from your `ClientModInitializer.onInitializeClient()`.",
       "methodCount": 2,
       "fieldCount": 0,
       "methods": [
@@ -30325,7 +30350,7 @@
       "qualifiedName": "net.creeperhost.polylib.event.events.client.PolyRenderEvents.AFTER_OPAQUE_BLOCKS",
       "declaringType": "net.creeperhost.polylib.event.events.client.PolyRenderEvents",
       "sourcePath": "common/src/main/java/net/creeperhost/polylib/event/events/client/PolyRenderEvents.java",
-      "javadoc": "Fired after opaque blocks are rendered in the world.\n\nNeoForge: `RenderLevelStageEvent.AfterOpaqueBlocks`\n\nFabric: `LevelRenderEvents.AFTER_OPAQUE_TERRAIN` (cast to `LevelRenderContext`)",
+      "javadoc": "Fired after opaque blocks are rendered in the world.\n\nNeoForge: `RenderLevelStageEvent.AfterOpaqueBlocks`\n\nFabric: `LevelRenderEvents.AFTER_OPAQUE_TERRAIN`",
       "method": {
         "name": "onRender",
         "returnType": "void",
